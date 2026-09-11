@@ -1,0 +1,15 @@
+<div class="experience">
+  {% for item in site.data.experience %}
+    <div class="experience-item">
+      <div class="experience-date">{{ item.period }}</div>
+      <div class="experience-content">
+        <div class="experience-title">
+          {% if item.url %}<a href="{{ item.url }}" target="_blank">{{ item.company }}</a>{% else %}{{ item.company }}{% endif %}
+        </div>
+        <div class="experience-role">{{ item.role }}</div>
+        {% if item.location %}<div class="experience-location">{{ item.location }}</div>{% endif %}
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
