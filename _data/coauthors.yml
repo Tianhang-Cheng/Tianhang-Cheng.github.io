@@ -1,4 +1,6 @@
 "Wang":
+  - firstname: ["Sheng"]
+    url: https://shengwang12.github.io/
   - firstname: ["Shenlong"]
     url: https://shenlong.web.illinois.edu/
 
@@ -24,7 +26,7 @@
 
 "Chen":
   - firstname: ["Evan Z."]
-    url: hhttps://zuyouchen.github.io/
+    url: https://zuyouchen.github.io/
 
 "Cheng":
   - firstname: ["Tianhang"]
@@ -75,3 +77,20 @@
 "Ummenhofer":
   - firstname: ["Benjamin"]
     url: https://lmb.informatik.uni-freiburg.de/people/ummenhof/
+
+
+"Schwing":
+  - firstname: ["Alexander G."]
+    url: https://www.alexander-schwing.de/
+
+"Torralba":
+  - firstname: ["Antonio"]
+    url: https://groups.csail.mit.edu/vision/torralbalab/
+
+"Zhou":
+  - firstname: ["Rui"]
+    url: https://www.linkedin.com/in/rui-zhou-146140258
+
+"Ainsworth":
+  - firstname: ["Lisa"]
+    url: https://cropsciences.illinois.edu/directory/ainswort

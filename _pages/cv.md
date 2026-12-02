@@ -1,7 +1,7 @@
 ---
 layout: cv
 permalink: assets/pdf/CV_v9.pdf
-title: cv
+title: CV
 nav: false
 nav_order: 4
 cv_pdf: CV_v9.pdf

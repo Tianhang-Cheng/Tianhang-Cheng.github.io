@@ -619,9 +619,38 @@ footer.sticky-bottom {
         font-weight: bolder;
       }
 
+      .venue-label {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        margin-bottom: 0.38rem;
+        padding: 0.14rem 0.5rem;
+        border-radius: 0.3rem;
+        --venue-accent: #377575;
+        &[data-venue="arXiv"] { --venue-accent: #a33e48; }
+        &[data-venue="ICCV"] { --venue-accent: #265ec4; }
+        &[data-venue="NeurIPS"] { --venue-accent: #753dc2; }
+        &[data-venue="3DV"] { --venue-accent: #087666; }
+        background-color: color-mix(in srgb, var(--venue-accent) 11%, var(--global-bg-color));
+        color: var(--venue-accent);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.4;
+        white-space: nowrap;
+
+        html[data-theme="dark"] & {
+          color: color-mix(in srgb, var(--venue-accent) 45%, white);
+        }
+
+        .venue-year { font-weight: 400; }
+      }
+
       .author {
+        color: var(--global-text-color);
+
         a {
-          border-bottom: 1px dashed var(--global-theme-color);
+          color: inherit;
+          border-bottom: 1px dashed currentColor;
 
           &:hover {
             border-bottom-style: solid;
@@ -629,37 +658,57 @@ footer.sticky-bottom {
           }
         }
 
-        >em {
-          border-bottom: 1px solid;
+        em {
+          color: #bf367b;
           font-style: normal;
+          font-weight: 600;
+
+          html[data-theme="dark"] & { color: #ff91bf; }
         }
 
-        >span.more-authors {
-          color: var(--global-text-color-light);
-          border-bottom: 1px dashed var(--global-text-color-light);
+        .more-authors {
+          padding: 0;
+          background: transparent;
+          border: 0;
+          border-bottom: 1px dashed currentColor;
+          color: inherit;
+          font: inherit;
           cursor: pointer;
 
-          &:hover {
-            color: var(--global-text-color);
-            border-bottom: 1px dashed var(--global-text-color);
-          }
+          &[aria-expanded="false"] .less-count,
+          &[aria-expanded="true"] .more-count { display: none; }
         }
       }
 
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.28rem 0.72rem;
+          margin: 0;
+          border: 1px solid color-mix(in srgb, var(--global-text-color) 30%, var(--global-bg-color));
+          border-radius: 0.38rem;
+          background: transparent;
+          color: color-mix(in srgb, var(--global-text-color) 86%, var(--global-bg-color));
+          font-size: 0.8rem;
+          font-weight: 500;
+          line-height: 1.4;
+          text-transform: none;
+
+          &.resource-code span { font-family: monospace; }
 
           &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+            background: color-mix(in srgb, var(--global-text-color) 5%, var(--global-bg-color));
+            color: var(--global-text-color);
           }
+
+          &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
         }
       }
 

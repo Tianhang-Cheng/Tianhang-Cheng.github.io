@@ -14,21 +14,14 @@
             zoomable=true
             alt=entry.preview -%}
           {%- endif -%}
-        {%- elsif entry.abbr -%}
-          {%- if site.data.venues[entry.abbr] -%}
-            {%- assign venue_style = nil -%}
-            {%- if site.data.venues[entry.abbr].color != blank -%}
-              {%- assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' -%}
-            {%- endif -%}
-            <abbr class="badge" {% if venue_style %}{{venue_style}}{% endif %}><a href="{{site.data.venues[entry.abbr].url}}">{{entry.abbr}}</a></abbr>
-          {%- else -%}
-            <abbr class="badge">{{entry.abbr}}</abbr>
-          {%- endif -%}
         {%- endif -%}
         </div>
 
         <!-- Entry bib key -->
         <div id="{{entry.key}}" class="col-sm-9">
+        {% if entry.abbr %}
+        <span class="venue-label" data-venue="{{ entry.abbr | escape }}">{{ entry.abbr }} <span class="venue-year">{{ entry.year }}</span></span>
+        {% endif %}
         <!-- Title -->
         <div class="title">{{entry.title}}</div>
         <!-- Author -->
@@ -40,7 +33,11 @@
           {% assign author_array_limit = site.max_author_limit %}
         {% endif %}
 
-        {%- for author in entry.author_array limit: author_array_limit -%}
+        {%- for author in entry.author_array -%}
+          {%- if forloop.index0 == author_array_limit -%}
+            {%- assign remaining = author_array_size | minus: author_array_limit -%}
+            <span id="authors-{{ entry.key }}" hidden>
+          {%- endif -%}
           {%- assign author_is_self = false -%}
           {%- assign author_last_name = author.last | remove: "¶" | remove: "&" | remove: "*" | remove: "†" | remove: "^" -%}
           {%- if site.scholar.last_name contains author_last_name -%}
@@ -60,10 +57,10 @@
 
           {%- if forloop.length > 1 -%}
             {%- if forloop.first == false -%},&nbsp;{%- endif -%}
-            {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
+            {%- if forloop.last -%}and&nbsp;{%- endif -%}
           {%- endif -%}
           {%- if author_is_self -%}
-            <em>{{author.first}} {{author.last}}</em>
+            <em>{% if coauthor_url %}<a href="{{ coauthor_url }}">{% endif %}{{author.first}} {{author.last}}{% if coauthor_url %}</a>{% endif %}</em>
           {%- else -%}
             {%- if coauthor_url -%}
               <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>
@@ -72,37 +69,8 @@
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
-        {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-
-        {%- assign more_authors_hide = more_authors | append: " more author" -%}
-        {%- if more_authors > 0 -%}
-          {%- if more_authors > 1 -%}
-            {%- assign more_authors_hide = more_authors_hide | append: "s" -%}
-          {%- endif -%}
-          {%- assign more_authors_show = '' -%}
-          {%- for author in entry.author_array offset: author_array_limit -%}
-            {%- assign more_authors_show = more_authors_show | append: author.first | append: " " | append: author.last -%}
-            {%- unless forloop.last -%}
-              {%- assign more_authors_show = more_authors_show | append: ", " -%}
-            {%- endunless -%}
-          {%- endfor -%}
-          , and
-          <span
-              class="more-authors"
-              title="click to view {{more_authors_hide}}"
-              onclick="
-                var element = $(this);
-                element.attr('title', '');
-                var more_authors_text = element.text() == '{{more_authors_hide}}' ? '{{more_authors_show}}' : '{{more_authors_hide}}';
-                var cursorPosition = 0;
-                var textAdder = setInterval(function(){
-                  element.text(more_authors_text.substring(0, cursorPosition + 1));
-                  if (++cursorPosition == more_authors_text.length){
-                    clearInterval(textAdder);
-                  }
-              }, '{{site.more_authors_animation_delay}}');
-              "
-          >{{more_authors_hide}}</span>
+        {%- if author_array_size > author_array_limit -%}</span>
+          <button type="button" class="more-authors" aria-expanded="false" aria-controls="authors-{{ entry.key }}" onclick="var names = document.getElementById(this.getAttribute('aria-controls')); names.hidden = !names.hidden; this.setAttribute('aria-expanded', String(!names.hidden))"><span class="more-count">{{ remaining }} more author{% if remaining > 1 %}s{% endif %}</span><span class="less-count">show fewer</span></button>
         {%- endif -%}
 
         </div>
@@ -127,9 +95,9 @@
         {%- endif -%}
         {% assign entrytype_text = entrytype | strip_html | strip %}
         {%- capture periodical -%}{{ entrytype }}{%- if entrytype_text != "" and entryyear != "" -%}, {%- endif -%}{{ entrymonth }}{{ entryyear }}{%- endcapture -%}
-        <div class="periodical">
-          {{ periodical | strip }}
-        </div>
+        {% unless entry.abbr %}
+        <div class="periodical">{{ periodical | strip }}</div>
+        {% endunless %}
         <div class="periodical">
           {{ entry.note | strip }}
         </div>
@@ -144,7 +112,7 @@
           <!-- Links/Buttons -->
           <div class="links">
           {%- if entry.arxiv %}
-            <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+            <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
           {%- endif %}
           {%- if entry.bibtex_show %}
             <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
@@ -170,7 +138,7 @@
             <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
           {%- endif %}
           {%- if entry.code %}
-            <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+            <a href="{{ entry.code }}" class="btn btn-sm z-depth-0 resource-code"><span aria-hidden="true">&lt;/&gt;</span> Code</a>
           {%- endif %}
           {%- if entry.poster %}
             {% if entry.poster contains '://' -%}
@@ -187,7 +155,7 @@
             {%- endif %}
           {%- endif %}
           {%- if entry.website %}
-            <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+            <a href="{{ entry.website }}" class="btn btn-sm z-depth-0">Website <span aria-hidden="true">&#8599;</span></a>
           {%- endif %}
           </div>
           {% if site.badges %}

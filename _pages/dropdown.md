@@ -1,13 +1,13 @@
 ---
 layout: page
-title: submenus
+title: Submenus
 nav: false
 nav_order: 6
 dropdown: true
 children: 
-    - title: publications
+    - title: Papers & arXiv
       permalink: /publications/
     - title: divider
-    - title: projects
+    - title: Projects
       permalink: /projects/
 ---
