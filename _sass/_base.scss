@@ -631,6 +631,7 @@ footer.sticky-bottom {
         &[data-venue="ICCV"] { --venue-accent: #265ec4; }
         &[data-venue="NeurIPS"] { --venue-accent: #753dc2; }
         &[data-venue="3DV"] { --venue-accent: #087666; }
+        &[data-venue="ICLR"] { --venue-accent: #b5651d; }
         background-color: color-mix(in srgb, var(--venue-accent) 11%, var(--global-bg-color));
         color: var(--venue-accent);
         font-size: 0.75rem;

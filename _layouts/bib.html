@@ -20,7 +20,7 @@
         <!-- Entry bib key -->
         <div id="{{entry.key}}" class="col-sm-9">
         {% if entry.abbr %}
-        <span class="venue-label" data-venue="{{ entry.abbr | escape }}">{{ entry.abbr }} <span class="venue-year">{{ entry.year }}</span></span>
+        <span class="venue-label" data-venue="{{ entry.abbr | escape }}">{{ entry.abbr }} <span class="venue-year">{{ entry.venue_year | default: entry.year }}</span></span>
         {% endif %}
         <!-- Title -->
         <div class="title">{{entry.title}}</div>
